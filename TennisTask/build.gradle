@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'info.solidsoft.pitest' version '1.15.0'
+}
+
+repositories {
+    mavenCentral()
+}
+pitest {
+    targetClasses = ['tennis.*'] // zu testende Klassen
+    junit5PluginVersion = '1.2.1'           // wichtig für JUnit 5
+    pitestVersion = '1.16.0'
+    threads = 8
+    outputFormats = ['HTML']
+    timestampedReports = false
+}
+
+dependencies {
+    testImplementation 'org.assertj:assertj-core:3.25.3'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+}
+
+test {
+    useJUnitPlatform()
+    // display state of each test
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
